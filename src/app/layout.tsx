@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import MobileBottomNav from "@/components/layout/MobileBottomNav";
 import DownloadAppBanner from "@/components/layout/DownloadAppBanner";
 import { AuthProvider } from "@/context/AuthContext";
+import ClientLayoutWrapper from "@/components/layout/ClientLayoutWrapper";
 import "./globals.css";
 
 const inter = Inter({
@@ -38,10 +39,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans bg-background text-foreground relative pb-16">
+      <body className="min-h-full flex flex-col font-sans bg-background text-foreground relative">
         <AuthProvider>
           <Navbar />
-          <main className="flex-1 pt-[76px]">{children}</main>
+          <ClientLayoutWrapper>{children}</ClientLayoutWrapper>
           <Footer />
           <MobileBottomNav />
           <DownloadAppBanner />

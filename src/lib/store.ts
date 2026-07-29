@@ -110,76 +110,7 @@ const INITIAL_CLIENTS: Client[] = [
   }
 ];
 
-const INITIAL_EMPLOYEES: Employee[] = [
-  {
-    id: "EMP-101",
-    name: "Rajesh Kumar",
-    phone: "+91 91234 56789",
-    email: "rajesh.ac@easyservice.com",
-    category: "Appliance Repair",
-    joiningDate: "2024-03-15",
-    age: 32,
-    aadhaarNumber: "7890-1234-5678",
-    dob: "1994-08-12",
-    avatar: "https://images.unsplash.com/photo-1540569014015-19a7be504e3a?w=150&auto=format&fit=crop&q=80",
-    primarySkill: "AC Repair & Servicing",
-    skills: ["AC Repair & Servicing", "Electrician & Appliance Repair"],
-    city: "Mumbai & Thane",
-    status: "busy",
-    rating: 4.9,
-    acceptedJobsCount: 5,
-    totalJobsCompleted: 3,
-    earningsToday: 2450,
-    earningsThisMonth: 58400,
-    activeJobId: "HT-98210",
-    verified: true
-  },
-  {
-    id: "EMP-102",
-    name: "Sanjay Patel",
-    phone: "+91 98112 23344",
-    email: "sanjay.clean@easyservice.com",
-    category: "Cleaning & Pest Control",
-    joiningDate: "2024-06-10",
-    age: 29,
-    aadhaarNumber: "4567-8901-2345",
-    dob: "1997-02-20",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
-    primarySkill: "Deep Home Cleaning",
-    skills: ["Deep Home Cleaning", "Sofa & Carpet Cleaning"],
-    city: "Bengaluru",
-    status: "busy",
-    rating: 4.8,
-    acceptedJobsCount: 4,
-    totalJobsCompleted: 3,
-    earningsToday: 1800,
-    earningsThisMonth: 46200,
-    activeJobId: "HT-98205",
-    verified: true
-  },
-  {
-    id: "EMP-103",
-    name: "Chef Amit Verma",
-    phone: "+91 93344 55667",
-    email: "chef.amit@easyservice.com",
-    category: "Makeup & Styling",
-    joiningDate: "2025-01-20",
-    age: 35,
-    aadhaarNumber: "9012-3456-7890",
-    dob: "1991-11-05",
-    avatar: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=150&auto=format&fit=crop&q=80",
-    primarySkill: "Private Chef & Cooking",
-    skills: ["Private Chef & Cooking"],
-    city: "Bengaluru",
-    status: "active",
-    rating: 5.0,
-    acceptedJobsCount: 3,
-    totalJobsCompleted: 3,
-    earningsToday: 0,
-    earningsThisMonth: 62000,
-    verified: true
-  }
-];
+const INITIAL_EMPLOYEES: Employee[] = [];
 
 const INITIAL_SERVICES: ServiceItem[] = [
   {

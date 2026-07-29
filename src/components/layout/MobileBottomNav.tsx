@@ -13,6 +13,8 @@ export default function MobileBottomNav() {
     { label: "Account", icon: User, href: "/account" },
   ];
 
+  if (pathname?.startsWith("/admin")) return null;
+
   return (
     <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-background/95 backdrop-blur-md border-t border-border/60 py-2 px-6 shadow-lg">
       <div className="max-w-md mx-auto flex items-center justify-around">
