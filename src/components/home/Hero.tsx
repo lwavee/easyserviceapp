@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Search, MapPin, ChevronDown, Sparkles, Check, X } from "lucide-react";
+import { Search, MapPin, ChevronDown, Check, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -43,75 +43,96 @@ export default function Hero() {
   };
 
   return (
-    <div className="relative w-full bg-background pt-8 pb-12 md:py-20 overflow-hidden border-b border-border/40">
-      {/* Decorative background gradients & SVG doodles */}
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[320px] bg-blue-500/10 dark:bg-blue-600/15 rounded-full blur-[120px] pointer-events-none" />
-
-      {/* Decorative Doodle SVGs */}
-      <div className="absolute top-8 left-4 lg:left-12 pointer-events-none opacity-20 dark:opacity-40 hidden md:block">
-        <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
-          <circle cx="60" cy="60" r="50" stroke="currentColor" strokeWidth="3" strokeDasharray="6 6" className="text-blue-500" />
-          <path d="M30 60 Q 60 10 90 60 T 150 60" stroke="currentColor" strokeWidth="2" className="text-emerald-500" />
+    <div className="relative w-full bg-white text-slate-800 pt-10 md:pt-16 pb-14 md:pb-20 overflow-hidden border-b border-gray-100">
+      
+      {/* LEFT BACKGROUND GRAPHIC: Blue Diagonal Stripe Pattern Circle */}
+      <div className="absolute top-12 left-0 -translate-x-1/3 pointer-events-none opacity-80 hidden lg:block">
+        <svg width="220" height="220" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="90" stroke="#3b82f6" strokeWidth="1.5" strokeDasharray="4 6" opacity="0.3" />
+          {Array.from({ length: 24 }).map((_, i) => (
+            <line
+              key={i}
+              x1={20 + i * 7}
+              y1="180"
+              x2={60 + i * 7}
+              y2="20"
+              stroke="#3b82f6"
+              strokeWidth="2.2"
+              opacity="0.85"
+            />
+          ))}
         </svg>
       </div>
 
-      <div className="absolute bottom-6 right-4 lg:right-12 pointer-events-none opacity-20 dark:opacity-40 hidden md:block">
-        <svg width="140" height="140" viewBox="0 0 140 140" fill="none">
-          <rect x="20" y="20" width="100" height="100" rx="20" stroke="currentColor" strokeWidth="2" strokeDasharray="8 8" className="text-purple-500" />
-          <circle cx="70" cy="70" r="30" fill="currentColor" className="text-blue-500/20" />
+      {/* RIGHT BACKGROUND GRAPHIC: Sky Blue Wavy Blob with White Ring Circle & 3x3 Dot Matrix Grid */}
+      <div className="absolute top-0 right-0 pointer-events-none hidden lg:block overflow-hidden w-[420px] h-[340px]">
+        {/* Sky Blue Wavy Shape */}
+        <svg className="absolute top-0 right-0 w-[420px] h-[340px]" viewBox="0 0 420 340" fill="none">
+          <path
+            d="M160 0 C240 40, 320 20, 380 90 C440 160, 400 260, 420 340 L420 0 Z"
+            fill="#60a5fa"
+          />
+          <path
+            d="M220 0 C280 60, 350 40, 420 120 L420 0 Z"
+            fill="#3b82f6"
+            opacity="0.5"
+          />
         </svg>
+
+        {/* Floating White Ring Circle */}
+        <div className="absolute top-14 right-14 w-20 h-20 rounded-full border-4 border-white opacity-90 shadow-xs pointer-events-none" />
+
+        {/* 3x3 Blue Dot Matrix Grid */}
+        <div className="absolute bottom-16 right-16 grid grid-cols-4 gap-2 opacity-70">
+          {Array.from({ length: 12 }).map((_, i) => (
+            <div key={i} className="w-1.5 h-1.5 rounded-full bg-[#3b82f6]" />
+          ))}
+        </div>
       </div>
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
+        <div className="max-w-3xl mx-auto text-center">
           
-          {/* Tagline Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 text-xs font-extrabold uppercase tracking-wider mb-6">
-            <Sparkles size={14} /> Doorstep Experts & Home Services
-          </div>
-
-          {/* Main Title */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground mb-6 leading-[1.25]">
+          {/* Main Title: Hiring service experts made easy */}
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#2c3e50] tracking-tight mb-8 leading-snug">
             Hiring service experts made{" "}
-            <span className="relative whitespace-nowrap">
-              <span className="text-blue-600 dark:text-blue-400 underline decoration-blue-500/80 decoration-4 underline-offset-8">
+            <span className="relative inline-block whitespace-nowrap">
+              <span className="text-[#2c3e50] border-b-3 border-[#3b82f6] pb-0.5">
                 easy
               </span>
+              {/* Subtle curved underline vector */}
+              <svg className="absolute -bottom-2 left-0 w-full h-3 text-[#3b82f6]" viewBox="0 0 100 20" preserveAspectRatio="none" fill="none">
+                <path d="M0 10 Q 50 18 100 10" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+              </svg>
             </span>
           </h1>
 
-          {/* Subtitle */}
-          <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto mb-8 font-medium">
-            Find verified home repair, appliance servicing, cleaning, painting & handyman professionals tailored to your precise needs.
-          </p>
-
-          {/* Dual Search Bar Container (HomeTriangle Style) */}
-          <div className="w-full max-w-3xl mx-auto relative">
-            <div className="bg-card border border-border shadow-xl rounded-2xl md:rounded-2xl p-2 flex flex-col md:flex-row items-center gap-2">
+          {/* Dual Search Bar Container (Exact HomeTriangle Style) */}
+          <div className="w-full max-w-2xl mx-auto relative mb-6">
+            <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-0 bg-white p-1.5 rounded-2xl sm:rounded-full border border-gray-200 shadow-sm hover:shadow-md transition-all">
               
-              {/* Left Pill: City Selector */}
-              <div className="w-full md:w-5/12 relative">
+              {/* Left Box: City Selector */}
+              <div className="w-full sm:w-5/12 relative">
                 <button
                   type="button"
                   onClick={() => setIsCityModalOpen(true)}
-                  className="w-full h-13 px-4 py-3 bg-muted/50 hover:bg-muted rounded-xl flex items-center justify-between border border-border/80 text-foreground transition-all group"
+                  className="w-full h-12 px-4 bg-transparent hover:bg-gray-50 rounded-xl sm:rounded-l-full flex items-center justify-between border-0 text-slate-700 transition-colors group"
                 >
-                  <div className="flex items-center gap-2.5 truncate">
-                    <MapPin className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" />
-                    <div className="flex flex-col text-left truncate">
-                      <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider leading-none">City</span>
-                      <span className="text-sm font-bold text-foreground truncate mt-0.5">{selectedCity}</span>
-                    </div>
+                  <div className="flex items-center gap-3 truncate">
+                    <MapPin className="w-4 h-4 text-slate-600 shrink-0" />
+                    <span className="text-sm font-medium text-slate-500 truncate">
+                      {selectedCity || "Select your city"}
+                    </span>
                   </div>
-                  <ChevronDown className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-transform shrink-0" />
+                  <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-slate-600 shrink-0" />
                 </button>
               </div>
 
-              {/* Divider for Desktop */}
-              <div className="hidden md:block w-px h-8 bg-border" />
+              {/* Vertical Divider Line */}
+              <div className="hidden sm:block w-px h-7 bg-gray-200 mx-1" />
 
-              {/* Right Pill: Service Search Input */}
-              <div className="w-full md:w-7/12 relative">
+              {/* Right Box: Service Search Input */}
+              <div className="w-full sm:w-7/12 relative">
                 <div className="relative flex items-center">
                   <input
                     type="text"
@@ -119,7 +140,7 @@ export default function Hero() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     onFocus={() => setIsSearchFocused(true)}
-                    className="w-full h-13 pl-4 pr-14 bg-background rounded-xl border border-border focus:border-blue-500 text-sm font-medium text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition-all"
+                    className="w-full h-12 pl-4 pr-12 bg-transparent text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none font-normal"
                   />
                   <button
                     type="button"
@@ -128,45 +149,43 @@ export default function Hero() {
                         handleSelectService(filteredServices[0].href);
                       }
                     }}
-                    className="absolute right-1.5 h-10 w-10 md:w-12 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center justify-center transition-all shadow-md shrink-0"
+                    className="absolute right-3 text-slate-500 hover:text-blue-600 transition-colors p-1"
                     title="Search Services"
                   >
-                    <Search className="w-5 h-5" />
+                    <Search className="w-5 h-5 stroke-[2]" />
                   </button>
                 </div>
 
-                {/* Autocomplete Service Search Results Dropdown */}
+                {/* Autocomplete Search Results Popup */}
                 {isSearchFocused && (
                   <>
                     <div
                       className="fixed inset-0 z-20"
                       onClick={() => setIsSearchFocused(false)}
                     />
-                    <div className="absolute left-0 right-0 top-full mt-2 bg-card border border-border rounded-2xl shadow-2xl z-30 max-h-72 overflow-y-auto p-2 divide-y divide-border/40 text-left">
+                    <div className="absolute left-0 right-0 top-full mt-2 bg-white border border-gray-200 rounded-2xl shadow-xl z-30 max-h-72 overflow-y-auto p-2 divide-y divide-gray-100 text-left">
                       {filteredServices.length > 0 ? (
                         filteredServices.map((service, idx) => (
                           <div
                             key={idx}
                             onClick={() => handleSelectService(service.href)}
-                            className="p-3 hover:bg-blue-50 dark:hover:bg-blue-950/40 rounded-xl cursor-pointer flex items-center justify-between transition-colors group"
+                            className="p-3 hover:bg-blue-50 rounded-xl cursor-pointer flex items-center justify-between transition-colors group"
                           >
                             <div className="flex flex-col">
-                              <span className="text-sm font-bold text-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                              <span className="text-sm font-semibold text-slate-800 group-hover:text-blue-600">
                                 {service.title}
                               </span>
-                              <span className="text-xs text-muted-foreground font-medium">
+                              <span className="text-xs text-slate-500">
                                 Category: {service.category}
                               </span>
                             </div>
-                            <div className="flex items-center gap-2">
-                              <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                                {service.price}
-                              </span>
-                            </div>
+                            <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">
+                              {service.price}
+                            </span>
                           </div>
                         ))
                       ) : (
-                        <div className="p-4 text-center text-sm text-muted-foreground font-medium">
+                        <div className="p-4 text-center text-sm text-slate-500">
                           No matching services found. Try &quot;AC&quot;, &quot;Cleaning&quot;, or &quot;Plumbing&quot;.
                         </div>
                       )}
@@ -176,24 +195,6 @@ export default function Hero() {
               </div>
 
             </div>
-
-            {/* Popular Search Badges */}
-            <div className="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs">
-              <span className="text-muted-foreground font-bold mr-1">Popular:</span>
-              {[
-                { label: "AC Jet Service", href: "/services/split-ac" },
-                { label: "Home Deep Clean", href: "/services/cleaning" },
-                { label: "Plumber", href: "/services/plumbing" },
-                { label: "Electrician", href: "/services/electrician" },
-                { label: "Pest Control", href: "/services/pest-control" }
-              ].map((tag, i) => (
-                <Link key={i} href={tag.href}>
-                  <span className="px-3 py-1 rounded-full bg-muted/80 hover:bg-blue-600 hover:text-white text-muted-foreground border border-border/80 font-bold transition-all cursor-pointer">
-                    {tag.label}
-                  </span>
-                </Link>
-              ))}
-            </div>
           </div>
 
         </div>
@@ -201,22 +202,22 @@ export default function Hero() {
 
       {/* City Selector Modal */}
       {isCityModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-card border border-border rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
-            <div className="flex items-center justify-between mb-4 border-b border-border pb-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in">
+          <div className="bg-white border border-gray-200 rounded-3xl max-w-md w-full p-6 shadow-2xl relative text-slate-800">
+            <div className="flex items-center justify-between mb-4 border-b border-gray-100 pb-3">
               <div className="flex items-center gap-2">
-                <MapPin className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                <h3 className="text-lg font-bold text-foreground">Select Your City</h3>
+                <MapPin className="w-5 h-5 text-blue-600" />
+                <h3 className="text-lg font-bold text-slate-800">Select Your City</h3>
               </div>
               <button
                 onClick={() => setIsCityModalOpen(false)}
-                className="p-1 rounded-xl hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
+                className="p-1 rounded-xl hover:bg-gray-100 text-slate-400 hover:text-slate-700 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <p className="text-xs text-muted-foreground mb-4">
+            <p className="text-xs text-slate-500 mb-4">
               Select your city to view available doorstep service professionals & pricing.
             </p>
 
@@ -230,10 +231,10 @@ export default function Hero() {
                       setSelectedCity(city);
                       setIsCityModalOpen(false);
                     }}
-                    className={`flex items-center justify-between p-3 rounded-xl border text-xs font-bold transition-all ${
+                    className={`flex items-center justify-between p-3 rounded-xl border text-xs font-semibold transition-all ${
                       isSelected
-                        ? "bg-blue-600 text-white border-blue-600 shadow-md"
-                        : "bg-muted/40 hover:bg-muted border-border/60 text-foreground"
+                        ? "bg-blue-600 text-white border-blue-600 shadow-xs"
+                        : "bg-gray-50 hover:bg-gray-100 border-gray-200 text-slate-700"
                     }`}
                   >
                     <span>{city}</span>
