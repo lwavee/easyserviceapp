@@ -22,17 +22,21 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 const SESSION_KEY = "easy_service_auth_profile";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [profile, setProfile] = useState<UserProfile | null>(() => {
-    if (typeof window === "undefined") return null;
+  const [profile, setProfile] = useState<UserProfile | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
     try {
       const savedSession = localStorage.getItem(SESSION_KEY);
-      return savedSession ? JSON.parse(savedSession) : null;
+      if (savedSession) {
+        setProfile(JSON.parse(savedSession));
+      }
     } catch (e) {
       console.error("Failed to parse auth session", e);
-      return null;
+    } finally {
+      setIsLoading(false);
     }
-  });
-  const [isLoading, setIsLoading] = useState(false);
+  }, []);
 
   const login = async (identifier: string, password?: string): Promise<AuthResponse> => {
     const res = await loginWithSupabase(identifier, password);

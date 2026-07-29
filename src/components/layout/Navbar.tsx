@@ -16,29 +16,30 @@ export default function Navbar() {
   const { isLoggedIn, profile, logout } = useAuth();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(() => {
-    if (typeof window === "undefined") return false;
-    const savedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    return savedTheme === "dark" || (!savedTheme && prefersDark);
-  });
+  const [mounted, setMounted] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
-    if (darkMode) {
+    setMounted(true);
+    const savedTheme = localStorage.getItem("theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const isDark = savedTheme === "dark" || (!savedTheme && prefersDark);
+    setDarkMode(isDark);
+    if (isDark) {
       document.documentElement.classList.add("dark");
     } else {
       document.documentElement.classList.remove("dark");
     }
 
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, [darkMode]);
+  }, []);
 
   const toggleDarkMode = () => {
     if (darkMode) {
@@ -146,12 +147,19 @@ export default function Navbar() {
 
         {/* Right Actions */}
         <div className="hidden md:flex items-center gap-2.5 shrink-0">
+          <Link
+            href="/employee"
+            className="hidden sm:inline-flex items-center rounded-full font-bold text-xs text-blue-600 dark:text-blue-400 border border-blue-600/40 dark:border-blue-400/40 hover:bg-blue-50 dark:hover:bg-blue-950/50 px-4 py-2 transition-all shadow-sm"
+          >
+            Join as a pro
+          </Link>
+
           <button
             onClick={toggleDarkMode}
             aria-label="Toggle Light / Dark Mode"
             className="p-2 rounded-xl border border-border bg-card text-foreground hover:border-primary transition-all shadow-sm"
           >
-            {darkMode ? <Sun size={18} className="text-yellow-400" /> : <Moon size={18} className="text-slate-700" />}
+            {mounted && darkMode ? <Sun size={18} className="text-yellow-400" /> : <Moon size={18} className="text-slate-700" />}
           </button>
 
           {isLoggedIn ? (
@@ -191,7 +199,7 @@ export default function Navbar() {
             aria-label="Toggle Light / Dark Mode"
             className="p-2 rounded-xl border border-border bg-card text-foreground"
           >
-            {darkMode ? <Sun size={18} className="text-yellow-400" /> : <Moon size={18} className="text-slate-700" />}
+            {mounted && darkMode ? <Sun size={18} className="text-yellow-400" /> : <Moon size={18} className="text-slate-700" />}
           </button>
 
           <button
