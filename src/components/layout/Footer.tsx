@@ -6,11 +6,13 @@ import { User } from "lucide-react";
 import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useIsApp } from "@/lib/useIsApp";
 
 export default function Footer() {
   const pathname = usePathname();
+  const isApp = useIsApp();
 
-  if (pathname?.startsWith("/admin")) return null;
+  if (isApp || pathname?.startsWith("/admin")) return null;
 
   return (
     <footer className="bg-background border-t border-border pt-16 pb-8">

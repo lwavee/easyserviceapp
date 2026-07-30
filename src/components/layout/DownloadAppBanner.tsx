@@ -5,9 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Download, Smartphone, X, CheckCircle, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useIsApp } from "@/lib/useIsApp";
 
 export default function DownloadAppBanner() {
   const pathname = usePathname();
+  const isApp = useIsApp();
   const [isVisible, setIsVisible] = useState(true);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
@@ -56,7 +58,7 @@ export default function DownloadAppBanner() {
     }
   };
 
-  if (pathname?.startsWith("/admin") || !isVisible || isInstalled) return null;
+  if (isApp || pathname?.startsWith("/admin") || !isVisible || isInstalled) return null;
 
   return (
     <>

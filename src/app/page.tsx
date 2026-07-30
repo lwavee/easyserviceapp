@@ -19,6 +19,7 @@ import FaqSection from "@/components/home/FaqSection";
 import ContactSection from "@/components/home/ContactSection";
 import { Sparkles } from "lucide-react";
 import Link from "next/link";
+import { useIsApp } from "@/lib/useIsApp";
 
 const mostBookedServices: ServiceItem[] = [
   {
@@ -67,6 +68,38 @@ const cleaningPestServices: ServiceItem[] = [
 export default function Home() {
   const { isLoggedIn, profile } = useAuth();
   const [viewMode, setViewMode] = useState<"responsive" | "mobile-frame">("responsive");
+  const isApp = useIsApp();
+
+  if (isApp) {
+    return (
+      <div className="w-full min-h-screen bg-background relative pb-20">
+        <MobileAppHeader
+          locationName={profile?.location || "Ahmedabad"}
+          locationAddress="Select your doorstep service..."
+          cartCount={1}
+        />
+        <div className="px-4 py-2">
+          <PromoSlider />
+        </div>
+        <PopularCategories />
+        
+        <div className="py-2 space-y-4">
+          <ServiceCarousel
+            title="Most Booked Services"
+            items={mostBookedServices}
+            viewAllHref="/services"
+          />
+          <ServiceCarousel
+            title="Cleaning & Pest Services"
+            items={cleaningPestServices}
+            viewAllHref="/services/cleaning"
+          />
+        </div>
+        <WhyChooseUs />
+        <FaqSection />
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">

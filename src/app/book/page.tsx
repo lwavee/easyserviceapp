@@ -14,6 +14,7 @@ import { Booking, Client } from "@/types";
 import { getStoredBookings, saveBookings, getStoredClients, saveClients, getStoredEmployees } from "@/lib/store";
 import { useAuth } from "@/context/AuthContext";
 import { getServiceDataBySlug } from "@/data/servicesData";
+import { useIsApp } from "@/lib/useIsApp";
 
 const TIME_SLOTS = [
   "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM",
@@ -740,8 +741,9 @@ function BookingForm() {
 }
 
 export default function BookPage() {
+  const isApp = useIsApp();
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-background pt-20 pb-20">
+    <div className={`min-h-screen bg-slate-50 dark:bg-background pb-20 ${isApp ? 'pt-4' : 'pt-20'}`}>
       <Suspense fallback={<div className="text-center py-20">Loading Checkout Portal...</div>}>
         <BookingForm />
       </Suspense>

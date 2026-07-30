@@ -9,6 +9,7 @@ import {
 import ServiceCarousel, { ServiceItem } from "@/components/home/ServiceCarousel";
 import { getStoredBookings, saveBookings } from "@/lib/store";
 import { Booking } from "@/types";
+import { useIsApp } from "@/lib/useIsApp";
 
 const mostBookedServices: ServiceItem[] = [
   {
@@ -38,6 +39,7 @@ const mostBookedServices: ServiceItem[] = [
 export default function OrdersPage() {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [filter, setFilter] = useState<"all" | "active" | "completed">("all");
+  const isApp = useIsApp();
 
   useEffect(() => {
     const list = getStoredBookings();
@@ -59,9 +61,9 @@ export default function OrdersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-background pt-16 pb-20">
+    <div className={`min-h-screen bg-slate-50 dark:bg-background pb-20 ${isApp ? 'pt-0' : 'pt-16'}`}>
       {/* Page Header */}
-      <header className="bg-background border-b border-border/40 py-4 px-6 sticky top-16 z-20">
+      <header className={`bg-background border-b border-border/40 py-4 px-6 sticky z-20 ${isApp ? 'top-0' : 'top-16'}`}>
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <Link href="/" className="text-foreground p-1.5 hover:bg-muted rounded-full transition-colors">
             <ArrowLeft className="w-5 h-5" />

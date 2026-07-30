@@ -118,6 +118,19 @@ const CATEGORY_ITEMS: CategoryCard[] = [
       </svg>
     ),
   },
+  {
+    id: "more",
+    name: "More Categories",
+    renderIcon: () => (
+      <svg className="w-12 h-12" viewBox="0 0 64 64" fill="none">
+        {/* 4 grid squares */}
+        <rect x="16" y="16" width="12" height="12" rx="3" fill="#fde047" opacity="0.2" stroke="#eab308" strokeWidth="2" />
+        <rect x="36" y="16" width="12" height="12" rx="3" fill="#fde047" opacity="0.2" stroke="#eab308" strokeWidth="2" />
+        <rect x="16" y="36" width="12" height="12" rx="3" fill="#fde047" opacity="0.2" stroke="#eab308" strokeWidth="2" />
+        <rect x="36" y="36" width="12" height="12" rx="3" fill="#fde047" opacity="0.2" stroke="#eab308" strokeWidth="2" />
+      </svg>
+    ),
+  },
 ];
 
 export default function PopularCategories() {
@@ -136,8 +149,8 @@ export default function PopularCategories() {
     <section className="py-8 md:py-14 bg-white w-full border-b border-gray-100">
       <div className="container mx-auto px-4 md:px-6 max-w-7xl">
         
-        {/* Clean 8-Card Grid matching HomeTriangle screenshot */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4">
+        {/* Clean 9-Card Grid matching HomeTriangle screenshot */}
+        <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-9 gap-3 sm:gap-4">
           {CATEGORY_ITEMS.map((cat) => (
             <div
               key={cat.id}

@@ -12,6 +12,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/AuthContext";
 import LoginSignupModal from "@/components/auth/LoginSignupModal";
+import { useIsApp } from "@/lib/useIsApp";
 
 /* ─── Profile Dropdown Component ─────────────────────────────────────────── */
 function ProfileDropdown({
@@ -122,6 +123,7 @@ function ProfileDropdown({
 
 export default function Navbar() {
   const pathname = usePathname();
+  const isApp = useIsApp();
   const router = useRouter();
   const { isLoggedIn, profile, logout } = useAuth();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -174,7 +176,7 @@ export default function Navbar() {
     }
   };
 
-  if (pathname?.startsWith("/admin")) return null;
+  if (isApp || pathname?.startsWith("/admin")) return null;
 
   return (
     <>
